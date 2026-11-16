@@ -104,11 +104,8 @@ nfdresult_t Pick(int mode,
 #if defined(NFD_EMSCRIPTEN_ASYNCIFY) || defined(NFD_EMSCRIPTEN_JSPI)
     const std::string accept = BuildAccept(filters, filterCount);
     JSResult result{};
-    const int status = NFDi_PickJS(mode,
-                                   multiple ? 1 : 0,
-                                   accept.c_str(),
-                                   suggestedName ? suggestedName : "",
-                                   &result);
+    const int status = NFDi_PickJS(
+        mode, multiple ? 1 : 0, accept.c_str(), suggestedName ? suggestedName : "", &result);
     if (status < 0) {
         char* jsError = NFDi_GetLastError();
         SetError(jsError ? jsError : "The browser file dialog failed.");
