@@ -194,6 +194,7 @@ nfdresult_t MultiplePaths(int mode,
 }  // namespace
 
 #if defined(NFD_EMSCRIPTEN_ASYNCIFY) || defined(NFD_EMSCRIPTEN_JSPI)
+// clang-format off
 EM_ASYNC_JS(int, NFDi_PickJS,
             (int mode, int multiple, const char* acceptPtr, const char* suggestedNamePtr, JSResult* out),
             {
@@ -335,11 +336,15 @@ EM_ASYNC_JS(int, NFDi_PickJS,
                     return -1;
                 }
             });
+// clang-format on
 
+// clang-format off
 EM_JS(char*, NFDi_GetLastError, (), {
     return stringToNewUTF8(Module.nfdLastError || "The browser file dialog failed.");
 });
+// clang-format on
 
+// clang-format off
 EM_ASYNC_JS(int, NFDi_CommitSaveJS, (const char* pathPtr), {
     try {
         const path = UTF8ToString(pathPtr);
@@ -370,6 +375,7 @@ EM_ASYNC_JS(int, NFDi_CommitSaveJS, (const char* pathPtr), {
     }
 });
 #endif
+// clang-format on
 
 extern "C" {
 
